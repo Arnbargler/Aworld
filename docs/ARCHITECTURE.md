@@ -65,6 +65,14 @@ Later generation stages should consume the outputs of earlier stages: terrain an
 
 No NPCs, combat, inventory, vehicles, multiplayer, destructible terrain or detailed interiors until there is a demonstrated need. Don't introduce streaming or advanced terrain frameworks merely because they exist. This is a world generator first, not a game with a fixed narrative or mechanics.
 
+## Future AI characters
+
+Tracked in [GitHub issue #1](https://github.com/Arnbargler/Aworld/issues/1). Aworld should eventually support one or more AI-controlled inhabitants, with distinct personalities, memories, goals, dialogue and validated interactions.
+
+Godot remains responsible for authoritative world state, navigation, movement, physics and animation. A configurable local LLM service (initially Colossus with llama.cpp) handles dialogue and occasional decisions asynchronously through a small structured perception/action interface. The game must remain usable without the inference server. Multiple characters may share one model, with separate context and bounded requests. Voice interaction via Whisper.cpp and Piper is optional later work.
+
+Design stable IDs, versioned state and navigable locations into the world as they become relevant, but do not implement NPCs or adopt AI frameworks during early terrain generation milestones. Implement a single-character prototype after the world foundation is ready; expand only after testing.
+
 ## Validation
 
 Run the smoke test in a headless Godot instance before commits. On Thinker, use a visual test: inspect the default terrain from both cameras, walk uphill and downhill, enter and leave the lake area, test collisions, regenerate several seeds, and inspect FPS and the visual style. Record concrete problems rather than building more systems blindly.
